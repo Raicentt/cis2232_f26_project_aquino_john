@@ -5,8 +5,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 
 /**
  * Controls the general pages of the Volleyball Score App.
- * Adapted from the instructor reference BaseController.
- *
  * @author John Aquino
  */
 @Controller

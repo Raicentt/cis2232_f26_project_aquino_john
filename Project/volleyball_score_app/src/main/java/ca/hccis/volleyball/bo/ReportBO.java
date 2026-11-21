@@ -1,7 +1,7 @@
 package ca.hccis.volleyball.bo;
 
 import ca.hccis.volleyball.entity.ReportInput;
-import ca.hccis.volleyball.entity.VolleyballMatch;
+import ca.hccis.volleyball.jpa.entity.VolleyballMatch;
 import ca.hccis.volleyball.util.CisUtility;
 
 import java.io.IOException;
@@ -12,7 +12,6 @@ import java.util.ResourceBundle;
 
 /**
  * Report processing follows the updated reference ReportBO structure.
- * Custom file output is kept here to preserve the reference utilities.
  * @author John Aquino
  * @since 20261026
  */

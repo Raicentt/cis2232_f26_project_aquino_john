@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: headerFragment}"></head>
+<body>
+<nav th:replace="~{fragments/navHeader :: navbar}"></nav>
+<main>
+    <h1 th:text="${volleyballMatch.id == 0 ? 'Add Match' : 'Edit Match'}">Match</h1>
+    <p>Enter a completed best-of-five match. One team must have won 3 sets.</p>
+    <form class="match-form" th:action="@{/volleyballmatch/submit}" th:object="${volleyballMatch}" method="post">
+        <input type="hidden" th:field="*{id}">
+        <div class="error" th:if="${#fields.hasGlobalErrors()}">
+            <p th:each="error : ${#fields.globalErrors()}" th:text="${error}"></p>
+        </div>
+        <div>
+            <label for="teamName">Team name</label>
+            <input type="text" th:field="*{teamName}" maxlength="100" required>
+            <p class="field-error" th:if="${#fields.hasErrors('teamName')}" th:errors="*{teamName}"></p>
+        </div>
+        <div>
+            <label for="opponentName">Opponent name</label>
+            <input type="text" th:field="*{opponentName}" maxlength="100" required>
+            <p class="field-error" th:if="${#fields.hasErrors('opponentName')}" th:errors="*{opponentName}"></p>
+        </div>
+        <div>
+            <label for="matchDate">Match date</label>
+            <input type="date" th:field="*{matchDate}"  required>
+            <p class="field-error" th:if="${#fields.hasErrors('matchDate')}" th:errors="*{matchDate}"></p>
+        </div>
+        <div>
+            <label for="setsPlayed">Sets played</label>
+            <input type="number" th:field="*{setsPlayed}" min="3" max="5" required>
+            <p class="field-error" th:if="${#fields.hasErrors('setsPlayed')}" th:errors="*{setsPlayed}"></p>
+        </div>
+        <div>
+            <label for="teamSetsWon">Team sets won</label>
+            <input type="number" th:field="*{teamSetsWon}" min="0" max="3" required>
+            <p class="field-error" th:if="${#fields.hasErrors('teamSetsWon')}" th:errors="*{teamSetsWon}"></p>
+        </div>
+        <div>
+            <label for="opponentSetsWon">Opponent sets won</label>
+            <input type="number" th:field="*{opponentSetsWon}" min="0" max="3" required>
+            <p class="field-error" th:if="${#fields.hasErrors('opponentSetsWon')}" th:errors="*{opponentSetsWon}"></p>
+        </div>
+        <div>
+            <label for="teamPointsScored">Team points scored</label>
+            <input type="number" th:field="*{teamPointsScored}" min="0" required>
+            <p class="field-error" th:if="${#fields.hasErrors('teamPointsScored')}" th:errors="*{teamPointsScored}"></p>
+        </div>
+        <div>
+            <label for="opponentPointsScored">Opponent points scored</label>
+            <input type="number" th:field="*{opponentPointsScored}" min="0" required>
+            <p class="field-error" th:if="${#fields.hasErrors('opponentPointsScored')}" th:errors="*{opponentPointsScored}"></p>
+        </div>
+        <div>
+            <label for="teamServiceAces">Team service aces</label>
+            <input type="number" th:field="*{teamServiceAces}" min="0" required>
+            <p class="field-error" th:if="${#fields.hasErrors('teamServiceAces')}" th:errors="*{teamServiceAces}"></p>
+        </div>
+        <div>
+            <label for="opponentServiceAces">Opponent service aces</label>
+            <input type="number" th:field="*{opponentServiceAces}" min="0" required>
+            <p class="field-error" th:if="${#fields.hasErrors('opponentServiceAces')}" th:errors="*{opponentServiceAces}"></p>
+        </div>
+        <div class="form-actions">
+            <button type="submit">Save Match</button>
+            <a class="action-button button-cancel" th:href="@{/volleyballmatch}">Cancel</a>
+        </div>
+    </form>
+</main>
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>

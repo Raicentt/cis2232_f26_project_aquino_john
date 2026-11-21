@@ -1,13 +1,13 @@
 package ca.hccis.volleyball.dao;
 
-import ca.hccis.volleyball.entity.VolleyballMatch;
+import ca.hccis.volleyball.jpa.entity.VolleyballMatch;
 import ca.hccis.volleyball.util.DatabaseUtility;
 import java.sql.*;
 import java.time.LocalDate;
 import java.util.ArrayList;
 
 /**
- * Retrieves report rows through JDBC, following the reference DAO pattern.
+ * Retrieves report rows through JDBC.
  * @author John Aquino
  * @since 20261022
  */

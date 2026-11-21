@@ -5,8 +5,11 @@
 <nav th:replace="~{fragments/navHeader :: navbar}"></nav>
 <main>
 <h1>Reports</h1>
-<h2><a th:href="@{/report/team}">Team Match Performance Report</a></h2>
-<p>Review a tracked team's matches by date, compare scoring, and save a text report.</p>
+<a class="report-card" th:href="@{/report/team}">
+    <h2>Team Match Performance Report</h2>
+    <p>Review a tracked team's matches by date, compare scoring, and save a text report.</p>
+    <span class="report-card-action">Open report &rarr;</span>
+</a>
 </main>
 <footer th:replace="~{fragments/footer :: footer}"></footer>
 

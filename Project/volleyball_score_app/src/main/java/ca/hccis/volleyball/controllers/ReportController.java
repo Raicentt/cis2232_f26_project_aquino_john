@@ -16,7 +16,7 @@ import java.sql.SQLException;
 import java.util.MissingResourceException;
 
 /**
- * Administers reports following the instructor ReportController pattern.
+ * Administers reports.
  * @author John Aquino
  * @since 20261022
  */

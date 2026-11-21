@@ -1,9 +1,10 @@
 package ca.hccis.volleyball.entity;
 
+import ca.hccis.volleyball.jpa.entity.VolleyballMatch;
+
 import java.util.ArrayList;
 
 /**
- * Form criteria and results, following the reference ReportSquash pattern.
  * Dates stay as strings so invalid submissions can be returned to the form.
  * @author John Aquino
  * @since 20261022

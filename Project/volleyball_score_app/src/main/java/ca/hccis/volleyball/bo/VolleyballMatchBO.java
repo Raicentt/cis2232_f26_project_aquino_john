@@ -2,7 +2,7 @@ package ca.hccis.volleyball.bo;
 
 import ca.hccis.volleyball.dao.VolleyballMatchDAO;
 import ca.hccis.volleyball.entity.ReportInput;
-import ca.hccis.volleyball.entity.VolleyballMatch;
+import ca.hccis.volleyball.jpa.entity.VolleyballMatch;
 import java.sql.SQLException;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
