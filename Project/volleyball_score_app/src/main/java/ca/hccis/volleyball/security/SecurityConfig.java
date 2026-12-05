@@ -1,5 +1,6 @@
 package ca.hccis.volleyball.security;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
@@ -38,10 +39,16 @@ public class SecurityConfig {
     }
 
     @Bean
-    public JwtDecoder jwtDecoder() {
+    public JwtDecoder jwtDecoder(@Value("${app.security.google-client-id:}") String clientId) {
         // Use Google's published JWKS endpoint (includes 'www' and correct path)
         NimbusJwtDecoder jwtDecoder = NimbusJwtDecoder.withJwkSetUri("https://www.googleapis.com/oauth2/v3/certs").build();
 
+        jwtDecoder.setJwtValidator(validatorsForClient(clientId));
+        return jwtDecoder;
+    }
+
+    /** Common claim checks for the Google decoder and isolated signed-token tests. */
+    public static OAuth2TokenValidator<Jwt> validatorsForClient(String clientId) {
         // 1. Validate token timing (ensures it is not expired)
         OAuth2TokenValidator<Jwt> timestampValidator = new JwtTimestampValidator();
 
@@ -57,10 +64,15 @@ public class SecurityConfig {
             ));
         };
 
+        // Accept only tokens intended for this project's configured OAuth client.
+        OAuth2TokenValidator<Jwt> audienceValidator = jwt -> {
+            if (!clientId.isBlank() && jwt.getAudience().contains(clientId)) {
+                return OAuth2TokenValidatorResult.success();
+            }
+            return OAuth2TokenValidatorResult.failure(new org.springframework.security.oauth2.core.OAuth2Error(
+                    "invalid_token", "Configure GOOGLE_CLIENT_ID and use its Google ID token", null));
+        };
         // Combine the validators together
-        OAuth2TokenValidator<Jwt> combinedValidator = new DelegatingOAuth2TokenValidator<>(timestampValidator, issuerValidator);
-        jwtDecoder.setJwtValidator(combinedValidator);
-
-        return jwtDecoder;
+        return new DelegatingOAuth2TokenValidator<>(timestampValidator, issuerValidator, audienceValidator);
     }
 }

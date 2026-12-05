@@ -1,4 +1,4 @@
-/* Grouped SVG chart. Uses the same rows as the report table; no CDN required.
+/* Grouped chart. Uses the same rows as the report table; no CDN required.
  * Author: John Aquino | Since: 20261022 */
 (() => {
     "use strict";

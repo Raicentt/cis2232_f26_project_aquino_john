@@ -47,9 +47,33 @@ public class VolleyballMatchBO {
         ArrayList<VolleyballMatch> matches = new VolleyballMatchDAO().selectAllByNameAndDate(
                 report.getName(), LocalDate.parse(report.getStartDate()), LocalDate.parse(report.getEndDate()));
         for (VolleyballMatch match : matches) {
+            orientForTeam(match, report.getName());
             calculate(match);
         }
         return matches;
+    }
+
+    /**
+     * Put the selected team first on a detached JDBC report row.
+     * This changes report presentation only; the database row is not updated.
+     * @author John Aquino
+     * @since 20261205
+     */
+    public static void orientForTeam(VolleyballMatch match, String selectedTeam) {
+        if (match.getTeamName().trim().equalsIgnoreCase(selectedTeam.trim())) { return; }
+        if (!match.getOpponentName().trim().equalsIgnoreCase(selectedTeam.trim())) { return; }
+        String name = match.getTeamName();
+        match.setTeamName(match.getOpponentName());
+        match.setOpponentName(name);
+        int sets = match.getTeamSetsWon();
+        match.setTeamSetsWon(match.getOpponentSetsWon());
+        match.setOpponentSetsWon(sets);
+        int points = match.getTeamPointsScored();
+        match.setTeamPointsScored(match.getOpponentPointsScored());
+        match.setOpponentPointsScored(points);
+        int aces = match.getTeamServiceAces();
+        match.setTeamServiceAces(match.getOpponentServiceAces());
+        match.setOpponentServiceAces(aces);
     }
 
     /**

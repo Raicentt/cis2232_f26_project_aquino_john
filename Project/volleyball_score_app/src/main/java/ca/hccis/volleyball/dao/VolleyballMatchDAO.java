@@ -13,8 +13,8 @@ import java.util.ArrayList;
  */
 public class VolleyballMatchDAO {
     /**
-     * Select tracked-team matches within an inclusive date range.
-     * @param name exact team name, ignoring case and surrounding spaces
+     * Select matches involving the selected team within an inclusive date range.
+     * @param name exact name on either side, ignoring case and surrounding spaces
      * @param startDate first included date
      * @param endDate last included date
      * @return matching rows in date and ID order
@@ -23,13 +23,14 @@ public class VolleyballMatchDAO {
     public ArrayList<VolleyballMatch> selectAllByNameAndDate(String name,
             LocalDate startDate, LocalDate endDate) throws SQLException {
         String sql = "SELECT * FROM VolleyballMatch "
-                + "WHERE LOWER(TRIM(teamName)) = LOWER(?) "
+                + "WHERE (LOWER(TRIM(teamName)) = LOWER(?) OR LOWER(TRIM(opponentName)) = LOWER(?)) "
                 + "AND matchDate BETWEEN ? AND ? ORDER BY matchDate, id";
         try (Connection connection = DatabaseUtility.getConnection("");
              PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setString(1, name.trim());
-            statement.setDate(2, Date.valueOf(startDate));
-            statement.setDate(3, Date.valueOf(endDate));
+            statement.setString(2, name.trim());
+            statement.setDate(3, Date.valueOf(startDate));
+            statement.setDate(4, Date.valueOf(endDate));
             statement.setQueryTimeout(15);
             try (ResultSet results = statement.executeQuery()) {
                 return loadList(results);

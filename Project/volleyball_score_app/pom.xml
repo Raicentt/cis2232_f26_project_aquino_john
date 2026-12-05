@@ -20,7 +20,7 @@
     <artifactId>volleyball_score_app</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <name>Volleyball Score App</name>
-    <description>Volleyball Score App - Sprint 3</description>
+    <description>Volleyball Score App - Sprint 4</description>
     <packaging>jar</packaging>
 
     <!-- =================================================================== -->
@@ -80,6 +80,10 @@
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-oauth2-resource-server</artifactId>
         </dependency>
+        <!-- Sprint 4: GraphQL, Swagger and security testing -->
+        <dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-graphql</artifactId></dependency>
+        <dependency><groupId>org.springdoc</groupId><artifactId>springdoc-openapi-starter-webmvc-ui</artifactId><version>3.2.1</version></dependency>
+        <dependency><groupId>org.springframework.security</groupId><artifactId>spring-security-test</artifactId><scope>test</scope></dependency>
     </dependencies>
 
     <!-- =================================================================== -->

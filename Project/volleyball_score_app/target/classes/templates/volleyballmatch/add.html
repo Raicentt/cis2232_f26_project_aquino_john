@@ -6,7 +6,7 @@
 <main>
     <h1 th:text="${volleyballMatch.id == 0 ? 'Add Match' : 'Edit Match'}">Match</h1>
     <p>Enter a completed best-of-five match. One team must have won 3 sets.</p>
-    <form class="match-form" th:action="@{/volleyballmatch/submit}" th:object="${volleyballMatch}" method="post">
+    <form class="match-form" th:action="@{/volleyballmatch/submit}" th:object="${volleyballMatch}" method="post" novalidate>
         <input type="hidden" th:field="*{id}">
         <div class="error" th:if="${#fields.hasGlobalErrors()}">
             <p th:each="error : ${#fields.globalErrors()}" th:text="${error}"></p>

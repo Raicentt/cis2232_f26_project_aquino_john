@@ -1,0 +1,37 @@
+type Query {
+    matches: [VolleyballMatch!]!
+    matchById(id: Int!): VolleyballMatch
+}
+type Mutation {
+    createMatch(input: VolleyballMatchInput!): VolleyballMatch
+}
+type VolleyballMatch {
+    id: Int!
+    teamName: String!
+    opponentName: String!
+    matchDate: String!
+    setsPlayed: Int!
+    teamSetsWon: Int!
+    opponentSetsWon: Int!
+    teamPointsScored: Int!
+    opponentPointsScored: Int!
+    teamServiceAces: Int!
+    opponentServiceAces: Int!
+    winnerName: String!
+    setWinPercentage: Float!
+    pointSharePercentage: Float!
+    teamAcesPerSet: Float!
+    opponentAcesPerSet: Float!
+}
+input VolleyballMatchInput {
+    teamName: String!
+    opponentName: String!
+    matchDate: String!
+    setsPlayed: Int!
+    teamSetsWon: Int!
+    opponentSetsWon: Int!
+    teamPointsScored: Int!
+    opponentPointsScored: Int!
+    teamServiceAces: Int!
+    opponentServiceAces: Int!
+}
