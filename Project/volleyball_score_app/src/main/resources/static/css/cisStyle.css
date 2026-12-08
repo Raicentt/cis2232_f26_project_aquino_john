@@ -187,7 +187,8 @@ tr:nth-child(even) {
 }
 .button-matches,
 .button-reports,
-.button-about {
+.button-about,
+.button-weather {
     background: #a4dda9;
     color: var(--text-color);
     border-color: #305d37;
@@ -228,3 +229,14 @@ tr:nth-child(even) {
     background: #d3ebd6;
     border-color: #559c68;
 }
+
+/* API assignment: use the same green palette as the report pages. */
+.weather-current {
+    background: #e1f2e3;
+    border: 1px solid #89bd91;
+    border-radius: 4px;
+    padding: 1rem;
+    margin: 1rem 0;
+}
+.weather-current h3 { margin-top: 0; }
+.weather-current p:last-child { margin-bottom: 0; }

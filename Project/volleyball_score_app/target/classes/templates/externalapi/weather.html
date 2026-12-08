@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: headerFragment}"></head>
+<body>
+<nav th:replace="~{fragments/navHeader :: navbar}"></nav>
+<main>
+    <h1>Three-Day Weather Forecast</h1>
+    <p>Compare the weather for outdoor volleyball practices.</p>
+    <form class="report-form" th:action="@{/weather/submit}" method="post"
+          th:object="${externalApiEntity}" novalidate>
+        <div>
+            <label for="input">City or postal code</label>
+            <input id="input" type="text" th:field="*{input}" maxlength="100"
+                   placeholder="Summerside, Canada" aria-describedby="location-hint location-error">
+            <p class="field-error" id="location-error" th:if="${#fields.hasErrors('input')}" th:errors="*{input}"></p>
+        </div>
+        <button type="submit">View forecast</button>
+    </form>
+    <p class="hint" id="location-hint">Include the country if more than one place has the same name.</p>
+    <p class="error" role="alert" th:if="${weatherError != null}" th:text="${weatherError}"></p>
+
+    <section th:if="${weatherResult != null and !weatherResult.forecastDays.isEmpty()}">
+        <h2 th:text="${weatherResult.location}">Location</h2>
+        <div class="weather-current">
+            <h3>Current conditions</h3>
+            <p><strong th:text="${weatherResult.condition}">Conditions</strong>
+                · <span th:text="${#numbers.formatDecimal(weatherResult.temperature, 1, 1)}">0</span> °C
+                · Humidity: <span th:text="${weatherResult.humidity}">0</span>%
+                · Wind: <span th:text="${#numbers.formatDecimal(weatherResult.wind, 1, 1)}">0</span> km/h</p>
+            <p class="hint">Location's local time: <span th:text="${weatherResult.localTime}"></span></p>
+        </div>
+        <div class="table-scroll">
+            <table>
+                <caption>Daily forecast — today and the next two days, in the location's local time.</caption>
+                <thead><tr><th scope="col">Date</th><th scope="col">Conditions</th><th scope="col">Low (°C)</th>
+                    <th scope="col">High (°C)</th><th scope="col">Chance of rain</th><th scope="col">Max wind (km/h)</th></tr></thead>
+                <tbody><tr th:each="day : ${weatherResult.forecastDays}">
+                    <th scope="row" th:text="${day.date}"></th>
+                    <td th:text="${day.condition}"></td>
+                    <td th:text="${#numbers.formatDecimal(day.minimumTemperature, 1, 1)}"></td>
+                    <td th:text="${#numbers.formatDecimal(day.maximumTemperature, 1, 1)}"></td>
+                    <td th:text="${day.rainChance + '%'}"></td>
+                    <td th:text="${#numbers.formatDecimal(day.maximumWind, 1, 1)}"></td>
+                </tr></tbody>
+            </table>
+        </div>
+        <p class="hint" th:if="${weatherResult.forecastDays.size() < 3}">The weather service returned fewer than three days.</p>
+    </section>
+    <p class="hint">Weather data provided by <a href="https://www.weatherapi.com/">WeatherAPI.com</a>.</p>
+    <p><a class="action-button button-about" th:href="@{/}">Back to home</a></p>
+</main>
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>

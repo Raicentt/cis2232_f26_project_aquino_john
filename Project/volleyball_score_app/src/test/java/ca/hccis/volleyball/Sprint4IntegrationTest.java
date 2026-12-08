@@ -44,8 +44,8 @@ class Sprint4IntegrationTest {
     @BeforeEach void reset() { repository.deleteAll(); }
     HttpResponse<String> request(String method, String path, String body, String contentType) throws Exception {
         return client.send(HttpRequest.newBuilder(URI.create("http://localhost:"+port).resolve(path))
-            .header("Content-Type",contentType).method(method,HttpRequest.BodyPublishers.ofString(body)).build(),
-            HttpResponse.BodyHandlers.ofString());
+                        .header("Content-Type",contentType).method(method,HttpRequest.BodyPublishers.ofString(body)).build(),
+                HttpResponse.BodyHandlers.ofString());
     }
     HttpResponse<String> get(String path) throws Exception { return request("GET", path, "", "application/json"); }
     HttpResponse<String> post(String path, String body) throws Exception { return request("POST",path,body,"application/json"); }
@@ -135,6 +135,19 @@ class Sprint4IntegrationTest {
         }
         assertEquals(200,graphiql.statusCode());
     }
+    @Test void weatherPageAndValidationRenderWithExistingTheme() throws Exception {
+        var home = get("/");
+        assertTrue(home.body().contains("href=\"/weather\""));
+        var page = get("/weather");
+        assertEquals(200, page.statusCode());
+        assertTrue(page.body().contains("Three-Day Weather Forecast"));
+        var blank = request("POST", "/weather/submit", "input=", "application/x-www-form-urlencoded");
+        assertEquals(200, blank.statusCode());
+        assertTrue(blank.body().contains("Enter a city or postal code."));
+        var noKey = request("POST", "/weather/submit", "input=Summerside", "application/x-www-form-urlencoded");
+        assertEquals(200, noKey.statusCode());
+        assertTrue(noKey.body().contains("WEATHER_API_KEY"));
+    }
     @Test void securedEndpointChecksSignedTokenAndEmailRule() throws Exception {
         assertEquals(401,get("/apisecure/v1/user-profile").statusCode());
         assertEquals(200,secure(token("student@gmail.com",true,Instant.now().plusSeconds(300))).statusCode());
@@ -151,14 +164,14 @@ class Sprint4IntegrationTest {
     }
     HttpResponse<String> secure(String token) throws Exception {
         return client.send(HttpRequest.newBuilder(URI.create("http://localhost:"+port+"/apisecure/v1/user-profile"))
-            .header("Authorization","Bearer "+token).GET().build(),HttpResponse.BodyHandlers.ofString());
+                .header("Authorization","Bearer "+token).GET().build(),HttpResponse.BodyHandlers.ofString());
     }
     static final KeyPair KEYS=keys();
     static KeyPair keys() { try {var gen=KeyPairGenerator.getInstance("RSA");gen.initialize(2048);return gen.generateKeyPair();} catch(Exception e){throw new RuntimeException(e);} }
     static String token(String email, boolean verified, Instant expires) throws Exception {
         var jwt=new SignedJWT(new JWSHeader(JWSAlgorithm.RS256),new JWTClaimsSet.Builder().subject("test-user")
-            .issuer("https://accounts.google.com").audience("test-client").claim("email",email)
-            .claim("email_verified",verified).expirationTime(Date.from(expires)).build());
+                .issuer("https://accounts.google.com").audience("test-client").claim("email",email)
+                .claim("email_verified",verified).expirationTime(Date.from(expires)).build());
         jwt.sign(new RSASSASigner((RSAPrivateKey)KEYS.getPrivate()));return jwt.serialize();
     }
     @TestConfiguration

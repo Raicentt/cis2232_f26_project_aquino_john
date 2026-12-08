@@ -1,0 +1,9 @@
+{
+  "location": {"name":"Summerside","region":"Prince Edward Island","country":"Canada","localtime":"2026-12-07 10:30"},
+  "current": {"temp_c":-2.5,"humidity":81,"wind_kph":12.6,"condition":{"text":"Partly cloudy"}},
+  "forecast": {"forecastday":[
+    {"date":"2026-12-07","day":{"mintemp_c":-4.2,"maxtemp_c":1.5,"maxwind_kph":22.3,"daily_chance_of_rain":10,"condition":{"text":"Partly cloudy"}}},
+    {"date":"2026-12-08","day":{"mintemp_c":-1.1,"maxtemp_c":4.8,"maxwind_kph":31.7,"daily_chance_of_rain":85,"condition":{"text":"Moderate rain"}}},
+    {"date":"2026-12-09","day":{"mintemp_c":-3.6,"maxtemp_c":2.2,"maxwind_kph":17.4,"daily_chance_of_rain":0,"condition":{"text":"Sunny"}}}
+  ]}
+}

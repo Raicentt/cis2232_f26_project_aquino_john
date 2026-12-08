@@ -71,4 +71,32 @@ public class CisUtilityNetwork {
 
     }
 
+    /** Read JSON once, including WeatherAPI error JSON, without logging the API key.
+     * @author John Aquino
+     * @since 20261207
+     */
+    public static String connectToApi(String urlString, String key) throws java.io.IOException {
+        String separator = urlString.contains("?") ? "&" : "?";
+        String requestUrl = urlString + separator + "key="
+                + java.net.URLEncoder.encode(key, java.nio.charset.StandardCharsets.UTF_8);
+        HttpURLConnection connection = (HttpURLConnection) java.net.URI.create(requestUrl).toURL().openConnection();
+        connection.setRequestMethod("GET");
+        connection.setRequestProperty("Accept", "application/json");
+        connection.setConnectTimeout(5000);
+        connection.setReadTimeout(10000);
+        connection.setInstanceFollowRedirects(false);
+        try {
+            int status = connection.getResponseCode();
+            if (status >= 300 && status < 400) {
+                throw new java.io.IOException("Unexpected weather service redirect.");
+            }
+            java.io.InputStream body = status >= 400 ? connection.getErrorStream() : connection.getInputStream();
+            if (body == null) { throw new java.io.IOException("Empty weather response."); }
+            try (body) {
+                return new String(body.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8);
+            }
+        } finally {
+            connection.disconnect();
+        }
+    }
 }

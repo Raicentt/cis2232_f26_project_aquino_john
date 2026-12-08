@@ -1,4 +1,4 @@
 -------------------------------------------------------------------------------
 Test set: ca.hccis.volleyball.Sprint4IntegrationTest
 -------------------------------------------------------------------------------
-Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.488 s -- in ca.hccis.volleyball.Sprint4IntegrationTest
+Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.506 s -- in ca.hccis.volleyball.Sprint4IntegrationTest
