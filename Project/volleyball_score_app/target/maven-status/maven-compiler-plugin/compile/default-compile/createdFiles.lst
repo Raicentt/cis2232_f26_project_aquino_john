@@ -5,6 +5,7 @@ ca\hccis\volleyball\dao\VolleyballMatchDAO.class
 ca\hccis\volleyball\security\SecurityHelper.class
 ca\hccis\volleyball\entity\VolleyballMatch.class
 ca\hccis\volleyball\rest\ApiExceptionHandler.class
+ca\hccis\volleyball\rest\VolleyballMatchServiceSecure.class
 ca\hccis\volleyball\entity\ReportInput.class
 ca\hccis\volleyball\util\Utility.class
 ca\hccis\volleyball\TheApplication.class

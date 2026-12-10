@@ -162,8 +162,37 @@ class Sprint4IntegrationTest {
         wrongAudience.sign(new RSASSASigner((RSAPrivateKey)KEYS.getPrivate()));
         assertEquals(401,secure(wrongAudience.serialize()).statusCode());
     }
+    @Test void securedGetAllReturnsMatchesOnlyToAllowedUsers() throws Exception {
+        String path = "/apisecure/volleyballmatches/v1/";
+        assertEquals(401, get(path).statusCode());
+        assertEquals(401, secure(path, "not-a-token").statusCode());
+        assertEquals(401, secure(path, token("student@gmail.com", true,
+                Instant.now().minusSeconds(300))).statusCode());
+        assertEquals(403, secure(path, token("student@example.com", true,
+                Instant.now().plusSeconds(300))).statusCode());
+        assertEquals(403, secure(path, token("student@gmail.com", false,
+                Instant.now().plusSeconds(300))).statusCode());
+
+        String validToken = token("student@gmail.com", true, Instant.now().plusSeconds(300));
+        var empty = secure(path, validToken);
+        assertEquals(200, empty.statusCode(), empty.body());
+        assertEquals("[]", empty.body());
+        assertEquals(201, post(API, BODY).statusCode());
+        var result = secure(path, validToken);
+        assertEquals(200, result.statusCode(), result.body());
+        var json = new tools.jackson.databind.json.JsonMapper().readTree(result.body());
+        assertTrue(json.isArray());
+        assertEquals(1, json.size());
+        assertEquals("Hurricanes", json.get(0).get("teamName").asText());
+        assertEquals("Hurricanes", json.get(0).get("winnerName").asText());
+        assertEquals(get(API).body(), result.body());
+        assertEquals(200, secure("/apisecure/volleyballmatches/v1", validToken).statusCode());
+    }
     HttpResponse<String> secure(String token) throws Exception {
-        return client.send(HttpRequest.newBuilder(URI.create("http://localhost:"+port+"/apisecure/v1/user-profile"))
+        return secure("/apisecure/v1/user-profile", token);
+    }
+    HttpResponse<String> secure(String path, String token) throws Exception {
+        return client.send(HttpRequest.newBuilder(URI.create("http://localhost:"+port+path))
                 .header("Authorization","Bearer "+token).GET().build(),HttpResponse.BodyHandlers.ofString());
     }
     static final KeyPair KEYS=keys();

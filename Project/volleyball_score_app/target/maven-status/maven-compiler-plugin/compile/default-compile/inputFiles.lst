@@ -17,6 +17,7 @@ C:\Users\johnr\Documents\GitHub\cis2232_f26_project_aquino_john\Project\volleyba
 C:\Users\johnr\Documents\GitHub\cis2232_f26_project_aquino_john\Project\volleyball_score_app\src\main\java\ca\hccis\volleyball\rest\ApiExceptionHandler.java
 C:\Users\johnr\Documents\GitHub\cis2232_f26_project_aquino_john\Project\volleyball_score_app\src\main\java\ca\hccis\volleyball\rest\TestSecureRestController.java
 C:\Users\johnr\Documents\GitHub\cis2232_f26_project_aquino_john\Project\volleyball_score_app\src\main\java\ca\hccis\volleyball\rest\VolleyballMatchRestController.java
+C:\Users\johnr\Documents\GitHub\cis2232_f26_project_aquino_john\Project\volleyball_score_app\src\main\java\ca\hccis\volleyball\rest\VolleyballMatchServiceSecure.java
 C:\Users\johnr\Documents\GitHub\cis2232_f26_project_aquino_john\Project\volleyball_score_app\src\main\java\ca\hccis\volleyball\security\SecurityConfig.java
 C:\Users\johnr\Documents\GitHub\cis2232_f26_project_aquino_john\Project\volleyball_score_app\src\main\java\ca\hccis\volleyball\security\SecurityHelper.java
 C:\Users\johnr\Documents\GitHub\cis2232_f26_project_aquino_john\Project\volleyball_score_app\src\main\java\ca\hccis\volleyball\service\VolleyballMatchService.java
