@@ -11,7 +11,8 @@ import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
-/** Add, view, edit and delete matches.
+/**
+ * Add, view, search, edit and delete completed volleyball matches.
  * @author John Aquino
  * @since 20261112
  */
@@ -20,22 +21,60 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 public class VolleyballMatchController {
     private final VolleyballMatchRepository repository;
 
+    /**
+     * Set up the repository used by this controller.
+     * @param repository match repository
+     * @author John Aquino
+     * @since 20261209
+     */
     public VolleyballMatchController(VolleyballMatchRepository repository) {
         this.repository = repository;
     }
 
+    /**
+     * Display all matches or search for a partial team or opponent name.
+     * A blank search displays all records.
+     * @param search optional name entered on the list page
+     * @param model data passed to the list view
+     * @return match list view
+     * @author John Aquino
+     * @since 20261209
+     */
     @GetMapping("")
-    public String list(Model model) {
-        model.addAttribute("matches", repository.findAll());
+    public String list(@RequestParam(name = "search", defaultValue = "") String search, Model model) {
+        String name = search.trim();
+        model.addAttribute("search", name);
+        if (name.isEmpty()) {
+            model.addAttribute("matches", repository.findAll());
+        } else {
+            model.addAttribute("matches", repository
+                    .findByTeamNameContainingIgnoreCaseOrOpponentNameContainingIgnoreCase(name, name));
+        }
         return "volleyballmatch/list";
     }
 
+    /**
+     * Display a form for a new match.
+     * @param model data passed to the form
+     * @return add match view
+     * @author John Aquino
+     * @since 20261209
+     */
     @GetMapping("/add")
     public String add(Model model) {
         model.addAttribute("volleyballMatch", new VolleyballMatch());
         return "volleyballmatch/add";
     }
 
+    /**
+     * Load an existing match into the add/edit form.
+     * @param id match identifier
+     * @param model data passed to the form
+     * @param redirect message for the list page if the match is missing
+     * @return add/edit view or redirect to the list
+     * @author John Aquino
+     * @since 20261209
+     */
     @GetMapping("/edit/{id}")
     public String edit(@PathVariable int id, Model model, RedirectAttributes redirect) {
         var match = repository.findById(id);
@@ -47,10 +86,26 @@ public class VolleyballMatchController {
         return "volleyballmatch/add";
     }
 
+    /**
+     * Validate field values and business rules before saving a match.
+     * @param match entered match values
+     * @param bindingResult validation errors
+     * @param redirect success message for the list page
+     * @return form with errors or redirect to the list
+     * @author John Aquino
+     * @since 20261209
+     */
     @PostMapping("/submit")
     public String submit(@Valid @ModelAttribute("volleyballMatch") VolleyballMatch match,
                          BindingResult bindingResult, RedirectAttributes redirect) {
         if (bindingResult.hasErrors()) {
+            return "volleyballmatch/add";
+        }
+        // Apply the same business rules as REST and GraphQL.
+        try {
+            VolleyballMatchBO.validateMatch(match);
+        } catch (IllegalArgumentException e) {
+            bindingResult.reject("match.business", e.getMessage());
             return "volleyballmatch/add";
         }
         // Reuse the existing checks so saved matches remain valid for Sprint 2 reports.
@@ -76,6 +131,14 @@ public class VolleyballMatchController {
         return "redirect:/volleyballmatch";
     }
 
+    /**
+     * Delete an existing match and display the result on the list page.
+     * @param id match identifier
+     * @param redirect success or error message for the list page
+     * @return redirect to the match list
+     * @author John Aquino
+     * @since 20261209
+     */
     @PostMapping("/delete/{id}")
     public String delete(@PathVariable int id, RedirectAttributes redirect) {
         try {

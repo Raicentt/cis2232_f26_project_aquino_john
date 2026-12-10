@@ -5,10 +5,10 @@
 <nav th:replace="~{fragments/navHeader :: navbar}"></nav>
 <main>
     <h1 th:text="${volleyballMatch.id == 0 ? 'Add Match' : 'Edit Match'}">Match</h1>
-    <p>Enter a completed best-of-five match. One team must have won 3 sets.</p>
+    <p>Enter a completed best-of-five match. One team must have won 3 sets. Match dates cannot be in the future, and the two teams must have different names.</p>
     <form class="match-form" th:action="@{/volleyballmatch/submit}" th:object="${volleyballMatch}" method="post" novalidate>
         <input type="hidden" th:field="*{id}">
-        <div class="error" th:if="${#fields.hasGlobalErrors()}">
+        <div class="error" role="alert" th:if="${#fields.hasGlobalErrors()}">
             <p th:each="error : ${#fields.globalErrors()}" th:text="${error}"></p>
         </div>
         <div>
@@ -23,7 +23,7 @@
         </div>
         <div>
             <label for="matchDate">Match date</label>
-            <input type="date" th:field="*{matchDate}"  required>
+            <input type="date" th:field="*{matchDate}" required>
             <p class="field-error" th:if="${#fields.hasErrors('matchDate')}" th:errors="*{matchDate}"></p>
         </div>
         <div>
@@ -62,7 +62,7 @@
             <p class="field-error" th:if="${#fields.hasErrors('opponentServiceAces')}" th:errors="*{opponentServiceAces}"></p>
         </div>
         <div class="form-actions">
-            <button type="submit">Save Match</button>
+            <button class="action-button" type="submit">Save Match</button>
             <a class="action-button button-cancel" th:href="@{/volleyballmatch}">Cancel</a>
         </div>
     </form>

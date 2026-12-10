@@ -77,6 +77,29 @@ public class VolleyballMatchBO {
     }
 
     /**
+     * Apply Sprint 5 business rules before adding or updating a completed match.
+     * @param match match to validate after field validation
+     * @throws IllegalArgumentException when the date or team names are invalid
+     * @author John Aquino
+     * @since 20261209
+     */
+    public static void validateMatch(VolleyballMatch match) {
+        if (match.getMatchDate() == null) {
+            throw new IllegalArgumentException("Enter the match date.");
+        }
+        if (match.getMatchDate().isAfter(LocalDate.now())) {
+            throw new IllegalArgumentException("Match date cannot be in the future.");
+        }
+        if (match.getTeamName() == null || match.getOpponentName() == null
+                || match.getTeamName().isBlank() || match.getOpponentName().isBlank()) {
+            throw new IllegalArgumentException("Enter both team names.");
+        }
+        if (match.getTeamName().trim().equalsIgnoreCase(match.getOpponentName().trim())) {
+            throw new IllegalArgumentException("Team and opponent must have different names.");
+        }
+    }
+
+    /**
      * Calculate results only for consistent completed best-of-five matches.
      * @param match database match to calculate
      * @throws IllegalArgumentException when stored data is inconsistent

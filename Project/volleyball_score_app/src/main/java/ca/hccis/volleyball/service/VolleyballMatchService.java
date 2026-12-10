@@ -60,6 +60,7 @@ public class VolleyballMatchService {
         var errors = validator.validate(input);
         if (!errors.isEmpty()) { throw new ConstraintViolationException(errors); }
         VolleyballMatch match = input.toEntity();
+        VolleyballMatchBO.validateMatch(match);
         VolleyballMatchBO.calculate(match);
         return match;
     }

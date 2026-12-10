@@ -3,15 +3,27 @@
 <head th:replace="~{fragments/head :: headerFragment}"></head>
 <body>
 <nav th:replace="~{fragments/navHeader :: navbar}"></nav>
-<main>
+<main class="match-list">
     <h1>Volleyball Matches</h1>
     <p class="success" th:if="${messageSuccess}" th:text="${messageSuccess}"></p>
     <p class="error" th:if="${messageError}" th:text="${messageError}"></p>
-    <p><a class="action-button button-add" th:href="@{/volleyballmatch/add}">Add New Match</a></p>
-    <div class="table-scroll"><table>
-        <thead><tr><th>ID</th><th>Team name</th><th>Opponent name</th><th>Match date</th><th>Sets played</th><th>Team sets won</th><th>Opponent sets won</th><th>Team points scored</th><th>Opponent points scored</th><th>Team service aces</th><th>Opponent service aces</th><th>Actions</th></tr></thead>
+    <div class="match-toolbar">
+        <a class="action-button button-add" th:href="@{/volleyballmatch/add}">Add New Match</a>
+        <form class="match-search" th:action="@{/volleyballmatch}" method="get">
+            <div>
+                <label for="search">Search by team or opponent name</label>
+                <input type="search" id="search" name="search" th:value="${search}" maxlength="100"
+                       placeholder="Enter a name">
+            </div>
+            <button class="action-button" type="submit">Search</button>
+            <a class="action-button button-clear" th:href="@{/volleyballmatch}">Clear</a>
+        </form>
+    </div>
+    <p class="hint" th:if="${!#strings.isEmpty(search)}">Search results for: <strong th:text="${search}"></strong></p>
+    <div class="table-scroll" tabindex="0" aria-label="Scrollable match list"><table>
+        <thead><tr><th scope="col">ID</th><th scope="col">Team name</th><th scope="col">Opponent name</th><th scope="col">Match date</th><th scope="col">Sets played</th><th scope="col">Team sets won</th><th scope="col">Opponent sets won</th><th scope="col">Team points scored</th><th scope="col">Opponent points scored</th><th scope="col">Team service aces</th><th scope="col">Opponent service aces</th><th scope="col">Actions</th></tr></thead>
         <tbody>
-        <tr th:if="${#lists.isEmpty(matches)}"><td colspan="12">No matches found.</td></tr>
+        <tr th:if="${#lists.isEmpty(matches)}"><td colspan="12" th:text="${#strings.isEmpty(search) ? 'No matches found.' : 'No matches found for this search.'}">No matches found.</td></tr>
         <tr th:each="match : ${matches}"><td th:text="${match.id}"></td><td th:text="${match.teamName}"></td><td th:text="${match.opponentName}"></td><td th:text="${match.matchDate}"></td><td th:text="${match.setsPlayed}"></td><td th:text="${match.teamSetsWon}"></td><td th:text="${match.opponentSetsWon}"></td><td th:text="${match.teamPointsScored}"></td><td th:text="${match.opponentPointsScored}"></td><td th:text="${match.teamServiceAces}"></td><td th:text="${match.opponentServiceAces}"></td><td>
             <a class="action-button button-edit" th:href="@{/volleyballmatch/edit/{id}(id=${match.id})}">Edit</a>
             <form class="delete-form" th:action="@{/volleyballmatch/delete/{id}(id=${match.id})}" method="post"

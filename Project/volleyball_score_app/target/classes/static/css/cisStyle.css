@@ -73,8 +73,8 @@ button {
     color: var(--text-color);
     border: 1px solid #305d37;
     border-radius: 4px;
-    padding: .75rem 1rem; cursor:
-        pointer;
+    padding: .75rem 1rem;
+    cursor: pointer;
     font-weight: bold;
 }
 .error {
@@ -240,3 +240,55 @@ tr:nth-child(even) {
 }
 .weather-current h3 { margin-top: 0; }
 .weather-current p:last-child { margin-bottom: 0; }
+
+/* Sprint 5 match search and page formatting */
+.match-list {
+    max-width: 1440px;
+}
+.match-toolbar, .match-search, .form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: .75rem;
+}
+.match-toolbar {
+    justify-content: space-between;
+}
+.match-search label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: .4rem;
+}
+.match-search input {
+    width: 100%;
+    padding: .75rem;
+    border: 1px solid #738777;
+    border-radius: 4px;
+    font: inherit;
+}
+.button-clear {
+    background: #e1f4e2;
+}
+.match-list .action-button {
+    white-space: nowrap;
+}
+.match-form {
+    padding: 1.25rem;
+    background: white;
+    border: 1px solid #cad8cb;
+    border-radius: 6px;
+}
+.match-form .button-cancel {
+    background: #e1f4e2;
+    color: var(--text-color);
+    border-color: #305d37;
+}
+.match-list .button-delete {
+    background: #a32525;
+    color: white;
+}
+@media (max-width: 600px) {
+    .match-search, .match-search > div {
+        width: 100%;
+    }
+}
